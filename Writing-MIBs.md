@@ -57,3 +57,42 @@ All MIB files should define a license, a namespace and an appropriate class:
     }
 
 
+Unless there are genuine reasons otherwise, all contributions of MIBs should be licensed as per the above *New BSD License*, or an equivalent BSD or MIT license. MIBs are small pieces of code and the GNU GPL or similar *copyleft* licenses. (NB - we are not anti-GPL, in fact one of our projects is licensed as GPL - see [ViMbAdmin](http://www.opensolutions.ie/open-source/vimbadmin)).
+
+
+## Creating Functionality
+
+MIB files are really quite simply. Typically they define OID constants and functions to use these to query an SNMP host.
+
+So, let's take the SNMP system contact as an example. Most / all SNMP implementations allow one to define the system contact such as the following in *net-snmpd*:
+
+    syscontact Open Solutions NOC <noc@example.ie>
+
+We would typically query this via *snmpget* as follows with the result:
+
+    $ snmpget -On -v 2c -c public 127.0.0.1 .1.3.6.1.2.1.1.4.0
+    .1.3.6.1.2.1.1.4.0 = STRING: "Open Solutions NOC <noc@example.ie>"
+
+
+So, to build this functionality into our MIB we first define the OID:
+
+        const OID_SYSTEM_UPTIME      = '.1.3.6.1.2.1.1.3.0';
+
+and then create a properly documented function to query it:
+
+    /**
+     * Returns the system contact of the device
+     *
+     * @return string The system contact of the device
+     */
+    public function contact()
+    {
+        return $this->getSNMP()->get( self::OID_SYSTEM_CONTACT );
+    }
+
+
+And that's it! We can now use this system MIB in our PHP applications via:
+
+    echo $snmpHost->useSystem()->contact();
+
+
