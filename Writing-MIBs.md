@@ -219,3 +219,18 @@ Lastly, we'd define a translation capable function:
 
 The function `translate()` is just a utility function in `SNMP` that can take an array of values to translate or a scalar value to translate.
 
+
+## Contributing MIBs
+
+We'd love to build up a huge library of MIBs. The easiest way is to just open a pull request and we'll check the code and license and then pull it over. 
+
+When contributing, please:
+
+* ensure you are using a BSD / MIT / similar license;
+* that you code is clean and tidy and properly documented (with phpDoc);
+* while we haven't done it (yet) it might be an idea if the class comment included a reference to the SNMP OID/MIB documentation / specification that the file covers;
+* ensure you have a proper copyright line for your file.
+
+If in doubt, email us or open a ticket.
+
+
