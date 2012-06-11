@@ -8,7 +8,7 @@ So, I wrote what I believe is a very useful PHP library and present it here now 
 
 ## Documentation
 
-* **OSS_SNMP** [in action - a quick example][An-Example]
+* **OSS_SNMP** [[in action - a quick example|An-Example]]
 * The SNMP class itself
 * How to write (and contribute) your own *MIBs*
 * Caching
