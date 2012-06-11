@@ -135,4 +135,87 @@ which returns an array indexed by port ID (the last element in the OID as shown 
         [3] => 2185395302
     )
 
+The nice thing about PHP 5.4 is that we can dereference the returned array as follows:
+
+    $inoctets = $snmpHost->useIface()->inOctets()[2]; // $inoctets = 292181999
+
+
+
+## Creating Functionality with Translations for Types / States / etc
+
+A common SNMP response is an integer representing a type or state of something. Once example is the administrative state of an interface. It is either up (enabled), down (disabled) or testing. The OID for interface admin states is:
+
+        const OID_IF_ADMIN_STATUS            = '.1.3.6.1.2.1.2.2.1.7';
+
+Walking this yields:
+
+    $ snmpwalk -On -v 2c -c public 127.0.0.1 .1.3.6.1.2.1.2.2.1.7
+    .1.3.6.1.2.1.2.2.1.7.1 = INTEGER: 1
+    .1.3.6.1.2.1.2.2.1.7.2 = INTEGER: 1
+    ...
+    .1.3.6.1.2.1.2.2.1.7.7 = INTEGER: 2
+
+With the right MIBs installed, this might be translated as:
+
+    $ snmpwalk -m all -v 2c -c public 127.0.0.1 .1.3.6.1.2.1.2.2.1.7
+    RFC1213-MIB::ifAdminStatus.1 = INTEGER: up(1)
+    RFC1213-MIB::ifAdminStatus.2 = INTEGER: up(1)
+    RFC1213-MIB::ifAdminStatus.3 = INTEGER: down(2)
+
+
+So, in **OSS_SNMP** we'd first define the OID as above and then we'd define the possible return values:
+
+    /**
+     * Constant for possible value of interface admin status.
+     * @see adminStates()
+     */
+    const IF_ADMIN_STATUS_UP = 1;
+
+    /**
+     * Constant for possible value of interface admin status.
+     * @see adminStates()
+     */
+    const IF_ADMIN_STATUS_DOWN = 2;
+
+    /**
+     * Constant for possible value of interface admin status.
+     * @see adminStates()
+     */
+    const IF_ADMIN_STATUS_TESTING = 3;
+
+We'd also define an array to translate these values:
+
+    /**
+     * Text representation of interface admin status.
+     *
+     * @see adminStates()
+     * @var array Text representations of interface admin status.
+     */
+    public static $IF_ADMIN_STATES = array(
+        self::IF_ADMIN_STATUS_UP      => 'up',
+        self::IF_ADMIN_STATUS_DOWN    => 'down',
+        self::IF_ADMIN_STATUS_TESTING => 'testing'
+    );
+
+
+Lastly, we'd define a translation capable function:
+
+    /**
+     * Get an array of device interface admin status (up / down)
+     *
+     * @see IF_ADMIN_STATES
+     * @param boolean $translate If true, return the string representation
+     * @return array An array of interface admin states
+     */
+    public function adminStates( $translate = false )
+    {
+        $states = $this->getSNMP()->walk1d( self::OID_IF_ADMIN_STATUS );
+
+        if( !$translate )
+            return $states;
+
+        return $this->getSNMP()->translate( $states, self::$IF_ADMIN_STATES );
+    }
+
+The function `translate()` is just a utility function in `SNMP` that can take an array of values to translate or a scalar value to translate.
 
