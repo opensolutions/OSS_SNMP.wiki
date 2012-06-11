@@ -19,6 +19,7 @@ In general, these methods all front ``snmp2_get()`` and ``snmp2_real_walk()` of 
     .1.3.6.1.2.1.2.2.1.7.4337 = INTEGER: 1
 
 
+
 For which `walk1d()` would return an array:
 
 
