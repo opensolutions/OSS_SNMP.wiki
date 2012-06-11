@@ -18,6 +18,8 @@ However, the real strength of **OSS_SNMP** comes into play when you use the exis
 
     echo $snmpHost->useSystem()->contact();
 
+See [[Using-MIBs]] for a discussion on the `useXXX()` function call above.
+
 As another example, let's assume the above is a standard Cisco switch with defined VLANs such as:
 
     vlan 2
