@@ -41,3 +41,47 @@ which yields:
     )
 
 
+## Included Examples
+
+In the [`examples/`](https://github.com/opensolutions/OSS_SNMP/tree/master/examples) directory there are a couple of files to demonstrate the library. The [`interfaces.php`](https://github.com/opensolutions/OSS_SNMP/blob/master/examples/interfaces.php) file will print interface information for a given host. The first mode of operation lists the available interfaces:
+
+    $ ./interfaces.php 127.0.0.1 public34
+    
+    Number of interfaces on 127.0.0.1: 7
+    
+    ID:  Name  - Descrition - Type - Admin/Operational State
+    
+    1: lo - lo - softwareLoopback - up/up
+    2: eth0 - eth0 - ethernet-csmacd - up/up
+    3: wlan0 - wlan0 - ethernet-csmacd - up/down
+    4: virbr0 - virbr0 - ethernet-csmacd - up/down
+    7: vboxnet0 - vboxnet0 - ethernet-csmacd - down/down
+    1661: ppp0 - ppp0 - ppp - down/down
+    4337: tap15 - tap15 - ethernet-csmacd - up/up
+
+Then, in its second mode, you can add the interface ID for detailed information:
+
+    $ ./interfaces.php 127.0.0.1 public34 2
+    
+    Interface information for eth0 (eth0)
+    ======================================
+    
+    Alias:                     
+    Type:                      ethernet-csmacd
+    
+    Admin / Operational State: up/up
+    
+    MTU:                       1500
+    Speeds:                    1000000000
+    Physical Address:          F04DA2578FB7
+    Last Change:               33757704
+    
+    In/Out Octets:             214675835 / 1005955749
+    In/Out Unicast:            342658 / 843409
+    In/Out Non Unicats:        655 / 0
+    In/Out Discards:           0 / 0
+    In/Out Errors:             0 / 0
+    
+    In Unknown Protocols:      0
+    Out Queue Length:          0
+
