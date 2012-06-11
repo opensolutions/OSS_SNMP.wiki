@@ -18,22 +18,26 @@ However, the real strength of **OSS_SNMP** comes into play when you use the exis
 
     echo $snmpHost->useSystem()->contact();
 
+As another example, let's assume the above is a standard Cisco switch with defined VLANs such as:
+
+    vlan 2
+        name mgmt
+    vlan 100
+        name cust-widgets
+
+Then I can get an associate array of VLAN names indexed by the VLAN ids:
+
+    print_r( $snmpHost->useCisco_VTP()->vlanNames() );
+
+which yields:
+
+    Array
+    (
+        [1] => default
+        [2] => mgmt
+        [100] => cust-widgets
+        [1002] => fddi-default
+        ...
+    )
 
 
-
-Assuming the above is a standard Cisco switch, let's say I want to get an associate array of VLAN names indexed by the VLAN ids:
-
-print_r( $ciscosw->useCisco_VTP()->vlanNames() );
-This yields something like the following:
-
-Array
-(
-    [1] => default
-    [2] => mgmt
-    [100] => cust-widgets
-    [1002] => fddi-default
-    ...
-)
-It really is that easy. As another example, if you wanted to get the system contact:
-
-echo $ciscosw->useSystem()->contact();
