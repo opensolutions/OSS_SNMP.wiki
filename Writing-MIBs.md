@@ -1,8 +1,8 @@
-This page will show you how to write your own MIBs using the [System MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS/SNMP/MIBS/System.php) and the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS/SNMP/MIBS/Iface.php) as an example. Ensure you have reviewed the [[Using MIBs]] page first.
+This page will show you how to write your own MIBs using the [System MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/MIBS/System.php) and the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/MIBS/Iface.php) as an example. Ensure you have reviewed the [[Using MIBs]] page first.
 
 ## MIB Names and Locations
 
-Generic MIBs defining standard functionality can be placed in `OSS/SNMP/MIBs`. Vendor specfic MIBs should be placed in their own directories (such as `OSS/SNMP/MIBs/Cisco/VTP`).
+Generic MIBs defining standard functionality can be placed in `OSS_SNMP/MIBs`. Vendor specfic MIBs should be placed in their own directories (such as `OSS_SNMP/MIBs/Cisco/VTP`).
 
 ## MIB File Structure
 
@@ -43,7 +43,7 @@ All MIB files should define a license, a namespace and an appropriate class:
         SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     */
     
-    namespace OSS\SNMP\MIBS;
+    namespace OSS_SNMP\MIBS;
     
     /**
      * A class for performing SNMP V2 queries on generic devices
@@ -51,7 +51,7 @@ All MIB files should define a license, a namespace and an appropriate class:
      * @copyright Copyright (c) 2012, Open Source Solutions Limited, Dublin, Ireland
      * @author Barry O'Donovan <barry@opensolutions.ie>
      */
-    class System extends \OSS\SNMP\MIB
+    class System extends \OSS_SNMP\MIB
     {
         // ....
     }
@@ -98,7 +98,7 @@ And that's it! We can now use this system MIB in our PHP applications via:
 
 ## Creating Array / SNMP 'walk' Functionality
 
-In most cases, we generally *walk* an OID to get multiple values - such as the number of octets all network interfaces have received. For this, we'll look at such an example in the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS/SNMP/MIBS/Iface.php).
+In most cases, we generally *walk* an OID to get multiple values - such as the number of octets all network interfaces have received. For this, we'll look at such an example in the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/MIBS/Iface.php).
 
 The relevant OID is:
 
