@@ -1,12 +1,12 @@
 The **OSS_SNMP** always uses some form of caching. 
 
-Unless you specify otherwise, `\OSS\Cache\Basic` is used which is just an associative array of requested OIDs and the values returned.
+Unless you specify otherwise, `\OSS_SNMP\Cache\Basic` is used which is just an associative array of requested OIDs and the values returned.
 
 This is **very important** because of the way **OSS_SNMP** is designed.
 
 Let's take an example of getting the port name and administrative status for a device:
 
-    1. $snmpHost = new \OSS\SNMP( $ip, $community );
+    1. $snmpHost = new \OSS_SNMP\SNMP( $ip, $community );
     2. 
     3. foreach( $snmpHost->useIface()->names as $portId => $portName )
     4.    echo $portName . ": " . $snmpHost->useIface()->adminStates()[$portId] . "\n";
@@ -29,14 +29,14 @@ Note that the result of the SNMP query is **still cached** but the cache is not 
 
 ## Cache Functions
 
-All caches extend the abstract `\OSS\Cache` which requires them to implement a `load()` and `save()` method but also a `clear()` and a `clearAll()` method.
+All caches extend the abstract `\OSS_SNMP\Cache` which requires them to implement a `load()` and `save()` method but also a `clear()` and a `clearAll()` method.
 
 ## APC Cache
 
 If you'd prefer to have a longer term cache, you can use the APC cache as follows:
 
-    $snmpHost = new \OSS\SNMP( $ip, $community );
-    $snmpHost->setCache( new \OSS\Cache\APC( $ttl, $prefix ) );
+    $snmpHost = new \OSS_SNMP\SNMP( $ip, $community );
+    $snmpHost->setCache( new \OSS_SNMP\Cache\APC( $ttl, $prefix ) );
 
 where `$ttl` is the default time to live of cached data (defaults to 300 seconds) and `$prefix` is the variable name prefix added to stored values in the cache (defaults to `OSS_SNMP_`).
 
