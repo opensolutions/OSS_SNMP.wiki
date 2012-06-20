@@ -2,13 +2,13 @@ The usage of **OSS_SNMP** is really easy (we hope!).
 
 First you need to include the main project file:
 
-    require_once( $path_to_OSS_SNMP_root . "/OSS/SNMP.php" );
+    require_once( $path_to_OSS_SNMP_root . "/OSS_SNMP/SNMP.php" );
 
-This file defines the `OSS` namespace and also registers a trivial auto loaded for the namespace.
+This file defines the `OSS_SNMP` namespace and also registers a trivial auto loaded for the namespace.
 
 Then for a given an SNMP v2 enabled hostname or IP address with community $community, we instantiate an SNMP object:
 
-    $snmpHost = new \OSS\SNMP( $ip, $community );
+    $snmpHost = new \OSS_SNMP\SNMP( $ip, $community );
 
 You can perform standard SNMP queries on this if you know the OIDs *(by the way, this is not the recommended usage!)*. For example, to get the system contact string:
 
