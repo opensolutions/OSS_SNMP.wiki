@@ -9,6 +9,7 @@ So, I wrote what I believe is a very useful PHP library and present it here now 
 ## Documentation
 
 * **OSS_SNMP** [[in action - a quick example|An-Example]]
+* [[MIBs Implemented]]
 * The [[SNMP Class]] itself
 * [[Using MIBs]]
 * How to [[write (and contribute) your own MIBs|Writing MIBs]]
