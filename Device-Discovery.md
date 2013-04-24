@@ -1,0 +1,27 @@
+A new feature of **OSS_SNMP** is _device discovery_ - specifically the discovery of a devices vendor, model, operating system and related details. The kind of details that are presented differently between vendors and, most annoying, within the same vendor.
+
+The purpose of device discovery is to allow for the discovery of this information without knowing anything but the device IP address and SNMP community.
+
+# An Example
+
+    $snmpHost = new \OSS_SNMP\SNMP( $ip, $community );
+    
+    echo "Vendor:      " . $snmpHost->getPlatform()->getVendor() 
+        . "Model:      " . $snmpHost->getPlatform()->getModel() 
+        . "OS:         "    . $snmpHost->getPlatform()->getOs() 
+        . "OS Version: "    . $snmpHost->getPlatform()->getOsVer();
+
+See the [platform API](http://opensolutions.github.io/OSS_SNMP/doc/classes/OSS_SNMP.Platform.html) for full details.
+
+# Supported Devices
+
+Like MIBS, this is only as useful as the number of devices support. So, please write some code and open a pull request. You'll find examples in [this directory](https://github.com/opensolutions/OSS_SNMP/tree/master/OSS_SNMP/Platforms). Particularly look at the first two written: [Brocade](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_brocade.php) and [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php). 
+
+You'll notice that the system description MIB is available always via `$sysDescr` but you can also query the host via SNMP as demonstrated in the [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php) example.
+
+**NB:** If `$sysDescr` is insufficant for identifying the host in an `if()` statement, please contact me as  these host discovery plugins would not make SNMP calls to identify the host as of a particular vendor. Instead, we'll make additional calls before the plugins are called and make that information available in the same was as `$sysDescr`.
+
+
+# Adding New Devices
+
+Literally, just copy one of the files mentioned above and edit as appropriate. Nothing else required.
