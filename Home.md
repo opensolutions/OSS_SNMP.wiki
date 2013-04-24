@@ -14,6 +14,7 @@ So, I wrote what I believe is a very useful PHP library and present it here now 
 * [[Using MIBs]]
 * How to [[write (and contribute) your own MIBs|Writing MIBs]]
 * [[Caching]] results
+* [[Discovery of device model|Device-Discovery]], operating system and other details
 * Online [phpDoc documentation](http://opensolutions.github.com/OSS_SNMP/doc/). 
 
 ## Requirements
