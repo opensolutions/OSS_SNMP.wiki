@@ -13,6 +13,8 @@ The purpose of device discovery is to allow for the discovery of this informatio
 
 See the [platform API](http://opensolutions.github.io/OSS_SNMP/doc/classes/OSS_SNMP.Platform.html) for full details.
 
+Also, see [this example script](https://github.com/opensolutions/OSS_SNMP/blob/master/examples/platform.php).
+
 # Supported Devices
 
 Like MIBS, this is only as useful as the number of devices support. So, please write some code and open a pull request. You'll find examples in [this directory](https://github.com/opensolutions/OSS_SNMP/tree/master/OSS_SNMP/Platforms). Particularly look at the first two written: [Brocade](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_brocade.php) and [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php). 
