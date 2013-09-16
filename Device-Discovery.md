@@ -8,8 +8,8 @@ The purpose of device discovery is to allow for the discovery of this informatio
     
     echo "Vendor:      " . $snmpHost->getPlatform()->getVendor() 
         . "Model:      " . $snmpHost->getPlatform()->getModel() 
-        . "OS:         "    . $snmpHost->getPlatform()->getOs() 
-        . "OS Version: "    . $snmpHost->getPlatform()->getOsVer();
+        . "OS:         " . $snmpHost->getPlatform()->getOs() 
+        . "OS Version: " . $snmpHost->getPlatform()->getOsVersion();
 
 See the [platform API](http://opensolutions.github.io/OSS_SNMP/doc/classes/OSS_SNMP.Platform.html) for full details.
 
