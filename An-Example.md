@@ -45,7 +45,10 @@ which yields:
 
 ## Included Examples
 
-In the [`examples/`](https://github.com/opensolutions/OSS_SNMP/tree/master/examples) directory there are a couple of files to demonstrate the library. The [`interfaces.php`](https://github.com/opensolutions/OSS_SNMP/blob/master/examples/interfaces.php) file will print interface information for a given host. The first mode of operation lists the available interfaces:
+In the [`examples/`](https://github.com/opensolutions/OSS_SNMP/tree/master/examples) directory there are a couple of files to demonstrate the library. The [_mst-port-roles.php_](https://github.com/opensolutions/OSS_SNMP/blob/master/examples/mst-port-roles.php) script is demonstrated in [this blog post](http://www.barryodonovan.com/index.php/2013/12/09/mst-port-roles-via-snmp).
+
+
+The [`interfaces.php`](https://github.com/opensolutions/OSS_SNMP/blob/master/examples/interfaces.php) file will print interface information for a given host. The first mode of operation lists the available interfaces:
 
     $ ./interfaces.php 127.0.0.1 public34
     
@@ -86,4 +89,3 @@ Then, in its second mode, you can add the interface ID for detailed information:
     
     In Unknown Protocols:      0
     Out Queue Length:          0
-
