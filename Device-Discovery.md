@@ -30,8 +30,14 @@ Literally, just copy one of the files mentioned above and edit as appropriate. N
 
 If you can't do this yourself, then please open a new issue and provide:
 
-* switch make and model
-* the output of:
+* switch make, model, OS name and version
+* the output of: 
+    ```
     snmpget -c $community -On -v 2c $hostname .1.3.6.1.2.1.1.1.0
+    ```
+
 * if you want to record the serial number and your device supports it, then the OID and a sample response for that also. E.g. on a Brocade FESX it's:
+    ```
     snmpget -c $community -On -v 2c $hostname .1.3.6.1.4.1.1991.1.1.1.1.2.0
+    ```
+
