@@ -19,9 +19,9 @@ Also, see [this example script](https://github.com/opensolutions/OSS_SNMP/blob/m
 
 Like MIBS, this is only as useful as the number of devices support. So, please write some code and open a pull request. You'll find examples in [this directory](https://github.com/opensolutions/OSS_SNMP/tree/master/OSS_SNMP/Platforms). Particularly look at the first two written: [Brocade](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_brocade.php) and [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php). 
 
-You'll notice that the system description MIB is available always via `$sysDescr` but you can also query the host via SNMP as demonstrated in the [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php) example.
+You'll notice that the system description MIB is available always via `$sysDescr` and the system object ID is available via `$sysObjectID`; but you can also query the host via SNMP as demonstrated in the [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php) example.
 
-**NB:** If `$sysDescr` is insufficant for identifying the host in an `if()` statement, please contact me as  these host discovery plugins would not make SNMP calls to identify the host as of a particular vendor. Instead, we'll make additional calls before the plugins are called and make that information available in the same was as `$sysDescr`.
+**NB:** If `$sysDescr` and `$sysObjectID` are insufficient for identifying the host in an `if()` statement, please contact me as these host discovery plugins should not make SNMP calls to identify the host as being of a particular vendor. Instead, we'll make additional calls before the plugins are called and make that information available in the same was as `$sysDescr` and `$susObjectID`.
 
 
 # Adding New Devices
@@ -34,6 +34,7 @@ If you can't do this yourself, then please open a new issue and provide:
 * the output of: 
     ```
     snmpget -c $community -On -v 2c $hostname .1.3.6.1.2.1.1.1.0
+    snmpget -c $community -On -v 2c $hostname .1.3.6.1.2.1.1.2.0
     ```
 
 * if you want to record the serial number and your device supports it, then the OID and a sample response for that also. E.g. on a Brocade FESX it's:
