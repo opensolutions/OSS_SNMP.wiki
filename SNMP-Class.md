@@ -4,7 +4,7 @@ It should be read in conjunction with [[the example|An Example]], [[Using MIBS]]
 
 ## SNMP Query Methods
 
-In general, these methods all front ``snmp2_get()`` and ``snmp2_real_walk()` of the PHP SNMP extension and then parse their output.
+In general, these methods all front ``snmp2_get()`` and ``snmp2_real_walk()` of the PHP SNMP extension and then parse their output (or the equivalent v1 and v3 functions).
 
 * `get()` - get a scalar value for a given OID;
 
