@@ -17,9 +17,9 @@ Also, see [this example script](https://github.com/opensolutions/OSS_SNMP/blob/m
 
 # Supported Devices
 
-Like MIBS, this is only as useful as the number of devices support. So, please write some code and open a pull request. You'll find examples in [this directory](https://github.com/opensolutions/OSS_SNMP/tree/master/OSS_SNMP/Platforms). Particularly look at the first two written: [Brocade](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_brocade.php) and [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php). 
+Like MIBS, this is only as useful as the number of devices support. So, please write some code and open a pull request. You'll find examples in [this directory](https://github.com/opensolutions/OSS_SNMP/tree/master/src/OSS_SNMP/Platforms). Particularly look at the first two written: [Brocade](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/Platforms/vendor_brocade.php) and [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/Platforms/vendor_mrv.php). 
 
-You'll notice that the system description MIB is available always via `$sysDescr` and the system object ID is available via `$sysObjectID`; but you can also query the host via SNMP as demonstrated in the [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/Platforms/vendor_mrv.php) example.
+You'll notice that the system description MIB is available always via `$sysDescr` and the system object ID is available via `$sysObjectID`; but you can also query the host via SNMP as demonstrated in the [MRV](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/Platforms/vendor_mrv.php) example.
 
 **NB:** If `$sysDescr` and `$sysObjectID` are insufficient for identifying the host in an `if()` statement, please contact me as these host discovery plugins should not make SNMP calls to identify the host as being of a particular vendor. Instead, we'll make additional calls before the plugins are called and make that information available in the same was as `$sysDescr` and `$susObjectID`.
 
