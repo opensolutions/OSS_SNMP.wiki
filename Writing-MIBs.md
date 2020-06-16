@@ -1,4 +1,4 @@
-This page will show you how to write your own MIBs using the [System MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/MIBS/System.php) and the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/OSS_SNMP/MIBS/Iface.php) as an example. Ensure you have reviewed the [[Using MIBs]] page first.
+This page will show you how to write your own MIBs using the [System MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/MIBS/System.php) and the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/MIBS/Iface.php) as an example. Ensure you have reviewed the [[Using MIBs]] page first.
 
 ## MIB Names and Locations
 
