@@ -2,7 +2,7 @@ This page will show you how to write your own MIBs using the [System MIB](https:
 
 ## MIB Names and Locations
 
-Generic MIBs defining standard functionality can be placed in `OSS_SNMP/MIBs`. Vendor specfic MIBs should be placed in their own directories (such as `OSS_SNMP/MIBs/Cisco/VTP`).
+Generic MIBs defining standard functionality can be placed in `OSS_SNMP/MIBs`. Vendor specific MIBs should be placed in their own directories (such as `OSS_SNMP/MIBs/Cisco/VTP`).
 
 ## MIB File Structure
 
