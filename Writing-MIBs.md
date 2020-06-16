@@ -1,5 +1,7 @@
 This page will show you how to write your own MIBs using the [System MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/MIBS/System.php) and the [Interface MIB](https://github.com/opensolutions/OSS_SNMP/blob/master/src/OSS_SNMP/MIBS/Iface.php) as an example. Ensure you have reviewed the [[Using MIBs]] page first.
 
+Note that 'writing MIBs' does not mean getting textual output in the ASN.1 format.
+
 ## MIB Names and Locations
 
 Generic MIBs defining standard functionality can be placed in `OSS_SNMP/MIBs`. Vendor specific MIBs should be placed in their own directories (such as `OSS_SNMP/MIBs/Cisco/VTP`).
